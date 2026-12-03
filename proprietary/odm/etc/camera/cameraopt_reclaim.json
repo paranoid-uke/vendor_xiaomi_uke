@@ -1,40 +1,185 @@
 {
     "CameraReclaim": {
-        "kill_configs": [
+        "support": {
+            "quickkill_disable": true,
+            "gps_protect_list_support": false,
+            "deep_kill_support": true
+        },
+        "threshold": {
+            "proc_rss_overlarge_threshold": 809200,
+            "pss_rss_ratio": 130
+        },
+        "killonce_configs" : [
             {
-                "name": "pss_threshold",
-                "config": {
-                    "com.android.settings": 675840
+                "name": "kill_policy",
+                 "config": {
+                    "oom_level": {
+                        "204800": 51,
+                        "358400": 100,
+                        "819200": 200,
+                        "1024000": 251,
+                        "1536000": 700,
+                        "1572864": 702,
+                        "1843200": 800
+                    },
+                    "free_mem": {
+                        "204800": 702,
+                        "327680": 800,
+                        "512000": 900
+                    },
+                    "some_psi": {
+                        "99": 101,
+                        "25": 251,
+                        "20": 701,
+                        "16": 702,
+                        "12": 800,
+                        "9": 900
+                    }
+                },
+                "deepkill_policy" : {
+                    "251": 2,
+                    "101": 4
                 }
             }
         ],
         "ReclaimActions": {
-            "reclaim_once": {
-                "200M_psi_monitor": [
+            "kill_once": {
+                "psi_monitor": [
                     {
-                        "cpu_psi_target": 55,
-                        "enable": false,
-                        "target": "512000",
+                        "enable": true,
+                        "kill_level": 0,
                         "trigger": {
-                            "cache": "1024000:-1",
-                            "free": "0:512000"
+                            "free": "0:204800",
+                            "cache": "0:1843200",
+                            "some_mem_psi": "1:-1"
+                        }
+                    },
+                    {
+                        "enable": true,
+                        "kill_level": 0,
+                        "trigger": {
+                            "some_mem_psi": "9:-1"
+                        }
+                    }
+                ]
+            },
+            "kill_target": {
+                "miuicam_activity_start_event": [
+                    {
+                        "enable": true,
+                        "free_target": 1024000,
+                        "kill_level": 0,
+                        "target": 2048000,
+                        "trigger": {
+                            "availablemem": "0:-1"
+                        }
+                    }
+                ],
+                "miuicam_open_event":[
+                    {
+                        "enable": false,
+                        "free_target": 1024000,
+                        "target": 2048000,
+                        "kill_level": 0,
+                        "trigger": {
+                            "availablemem": "0:-1"
+                        }
+                    }
+                ],
+                "miuicam_capture_event": [
+                    {
+                        "enable": false,
+                        "free_target": 204800,
+                        "target": 1536000,
+                        "kill_level": 0,
+                        "trigger": {
+                            "availablemem": "0:1228800"
+                        }
+                    }
+                ],
+                "miuicam_video_switch_event":[
+                    {
+                        "enable": false,
+                        "free_target": 614400,
+                        "target": 1843200,
+                        "kill_level": 0,
+                        "trigger":{
+                            "availablemem": "0:-1"
+                        }
+                    }
+                ],
+                "video_4k_dolby_event":[
+                    {
+                        "enable": false,
+                        "free_target": 614400,
+                        "target": 1843200,
+                        "kill_level": 0,
+                        "trigger":{
+                            "availablemem": "0:-1"
+                        }
+                    }
+                ],
+                "3rdcam_open_event":[
+                    {
+                        "enable": true,
+                        "free_target": 819200,
+                        "target": 1536000,
+                        "kill_level": 0,
+                        "trigger": {
+                            "availablemem": "0:-1"
                         }
                     }
                 ],
                 "3rdcam_activity_start_event": [
                     {
-                        "cpu_psi_target": 50,
                         "enable": false,
-                        "target": 307200,
+                        "free_target": 307200,
+                        "kill_level": 0,
+                        "target": 1536000,
                         "trigger": {
-                            "cache": "1024000:-1",
-                            "free": "0:307200"
+                            "availablemem": "0:-1"
                         }
                     }
                 ],
-                "60frames_arrived_event": [
+                "miuicam_activity_zoom_event": [
                     {
-                        "cpu_psi_target": 60,
+                        "enable": false,
+                        "free_target": 307200,
+                        "kill_level": 0,
+                        "trigger": {
+                            "availablemem": "0:-1"
+                        }
+                    }
+                ],
+                "live_motion_scene_event":[
+                    {
+                        "enable": false,
+                        "free_target": 716800,
+                        "target": 2048000,
+                        "cpu_psi_target": 55,
+                        "trigger": {
+                            "free": "0:716800",
+                            "cache": "1024000:-1"
+                        }
+                    }
+                ],
+                "200M_scene_event":[
+                    {
+                        "enable": false,
+                        "free_target": 716800,
+                        "target": 2048000,
+                        "cpu_psi_target": 55,
+                        "trigger": {
+                            "free": "0:716800",
+                            "cache": "1024000:-1"
+                        }
+                    }
+                ]
+            },
+            "reclaim_once": {
+                "200M_psi_monitor": [
+                    {
+                        "cpu_psi_target": 40,
                         "enable": false,
                         "target": 512000,
                         "trigger": {
@@ -43,58 +188,80 @@
                         }
                     }
                 ],
-                "live_motion_psi_monitor": [
+                "psi_monitor": [
                     {
-                        "cpu_psi_target": 55,
-                        "enable": false,
-                        "target": "512000",
+                        "cpu_psi_target": 40,
+                        "enable": true,
+                        "target": 204800,
                         "trigger": {
                             "cache": "1024000:-1",
-                            "free": "0:512000"
+                            "free": "0:102400"
                         }
                     }
                 ],
-                "miuicam_activity_start_event": [
+                "60frames_arrived_event": [
                     {
-                        "cpu_psi_target": 50,
+                        "enable": false,
+                        "target": 307200,
+                        "cpu_psi_target": 40,
+                        "trigger": {
+                            "free": "0:307200",
+                            "cache": "2048000:-1"
+                        }
+                    }
+                ],
+                "live_motion_psi_monitor": [
+                    {
+                        "cpu_psi_target": 40,
+                        "enable": false,
+                        "target": 307200,
+                        "trigger": {
+                            "cache": "1024000:-1",
+                            "free": "0:307200"
+                        }
+                    }
+                ],
+                "3rdcam_activity_start_event":[
+                    {
+                        "enable": false,
+                        "target": 307200,
+                        "cpu_psi_target": 40,
+                        "trigger": {
+                            "free": "0:307200",
+                            "cache": "1024000:-1"
+                        }
+                    }
+                ],
+                "miuicam_activity_start_event":[
+                    {
                         "enable": false,
                         "target": 204800,
-                        "trigger": {
-                            "cache": "2048000:-1",
-                            "free": "0:204800"
+                        "cpu_psi_target": 40,
+                        "trigger":{
+                            "free": "0:204800",
+                            "cache": "2048000:-1"
                         }
                     }
                 ],
                 "miuicam_activity_zoom_event": [
                     {
-                        "cpu_psi_target": 50,
+                        "cpu_psi_target": 40,
                         "enable": false,
-                        "target": "307200",
+                        "target": 307200,
                         "trigger": {
                             "cache": "2048000:-1",
                             "free": "0:204800"
                         }
                     }
                 ],
-                "miuicam_capture_event": [
+                "miuicam_capture_event":[
                     {
-                        "cpu_psi_target": 65,
                         "enable": false,
                         "target": 307200,
-                        "trigger": {
-                            "availablemem": "1536000:-1",
-                            "free": "0:307200"
-                        }
-                    }
-                ],
-                "psi_monitor": [
-                    {
-                        "cpu_psi_target": 55,
-                        "enable": false,
-                        "target": 307200,
-                        "trigger": {
-                            "cache": "1024000:-1",
-                            "free": "0:204800"
+                        "cpu_psi_target": 40,
+                        "trigger":{
+                            "free": "0:307200",
+                            "availablemem": "1536000:-1"
                         }
                     }
                 ],
@@ -114,10 +281,12 @@
     },
     "CameraReclaim_8Gmem": {
         "threshold": {
-            "skip_task": 2,
+            "free_memory_threshold": 1024000,
+            "skip_task": 1,
+            "skip_task_lower": 0,
+            "lowerAdj_freeMem_threshold": 153600,
             "protect_locktask_num": 1,
-            "skip_task_lower": 1,
-            "free_memory_threshold": 1500160
+            "protect_gametask_num": 1
         }
     }
 }

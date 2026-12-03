@@ -211,7 +211,7 @@
             <!-- measured 98%:29-166 med:66/63 FLAKY(24 - 166 < mx=166.5) variance:2.4 -->
             <Limit name="measured-frame-rate-720x480" range="74-163" /> <!-- N=262 -->
             <!-- measured 98%:11-68 med:30/30 FLAKY(mn=10.5 < 11 - 68 < mx=82.1) variance:2.5 -->
-            <Limit name="measured-frame-rate-1280x720" range="53-117" /> <!-- TWEAKED N=236 -->
+            <Limit name="measured-frame-rate-1280x720" range="125-620" /> <!-- TWEAKED N=236 -->
             <!-- measured 98%:10-38 med:18/18 FLAKY(mn=5.2 < 9 - 38 < mx=38.8) -->
             <Limit name="measured-frame-rate-1920x1080" range="35-77" /> <!-- N=288 v98%=2.0 -->
         </MediaCodec>
